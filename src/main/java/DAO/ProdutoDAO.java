@@ -47,4 +47,24 @@ public class ProdutoDAO {
         return produtos;
     }
 
+    public void create(Produto p){
+        Connection con = conexao.getConnection();
+        PreparedStatement stmt = null;
+        
+        try{
+            stmt = con.prepareStatement("INSERT INTO tbl_produto(descricao, valor, quantidade) VALUES (?,?,?)");
+            stmt.setString(1, p.getDescricao());
+            stmt.setDouble(2, p.getValor());
+            stmt.setInt(3,p.getQuantidade());
+            
+            stmt.execute();
+            JOptionPane.showMessageDialog(null, "produto cadastrado");
+        }catch (Exception e){
+            JOptionPane.showMessageDialog(null, "falha" + e);
+        }finally{
+            conexao.closeConnection(con, stmt);
+        }
+}
+    
+    
 }
