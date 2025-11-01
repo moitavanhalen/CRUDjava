@@ -1,4 +1,5 @@
 janelas\CadastroProduto.class
+Objetos\usuario.class
 BD\conexao.class
 DAO\ProdutoDAO.class
 Objetos\ProdutoTableModel.class
