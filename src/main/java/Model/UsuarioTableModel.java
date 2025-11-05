@@ -5,6 +5,7 @@
 package Model;
 
 
+import DAO.UsuarioDAO;
 import Objetos.usuario;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +54,7 @@ public class UsuarioTableModel extends AbstractTableModel{
         }
         return null;
     }
-    public void setValueAt(Obeject valor, int linha, int coluna){
+    public void setValueAt(Object valor, int linha, int coluna){
         switch(coluna){
             case 0:
                 dados.get(linha).setNome((String) valor);
@@ -71,8 +72,8 @@ public class UsuarioTableModel extends AbstractTableModel{
         this.fireTableRowsUpdated(linha, linha);
     }
 
-    public void addLinha(Produto p) {
-        this.dados.add(p);
+    public void addLinha(usuario u) {
+        this.dados.add(u);
         this.fireTableDataChanged();
     }
     
@@ -82,15 +83,15 @@ public class UsuarioTableModel extends AbstractTableModel{
         this.fireTableRowsDeleted(linha, linha);
     }
     
-    public Produto pegaDadosLinha(int linha){
+    public usuario pegaDadosLinha(int linha){
         return dados.get(linha);
     }
     
     private void lerDados(){
-        ProdutoDAO pdao = new ProdutoDAO();
+        UsuarioDAO udao = new UsuarioDAO();
         
-        for (Produto p : pdao.read()) {
-            this.addLinha(p);
+        for (usuario u : udao.read()) {
+            this.addLinha(u);
         }
         this.fireTableDataChanged();
     }
